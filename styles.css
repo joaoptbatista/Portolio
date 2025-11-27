@@ -1,0 +1,276 @@
+:root {
+    /* CORES ATUALIZADAS PARA MODO ESCURO */
+    --text-color: #e0e0e0; /* Branco suave (cinza claro) */
+    --link-color: #007bff; /* Mantido o azul padrão */
+    --background-color: #121212; /* Preto suave (dark mode) */
+}
+
+/* ESTILOS GLOBAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color); 
+    color: var(--text-color); 
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+/* NAV BAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    padding: 0 50px;
+}
+
+nav .left a {
+    color: var(--text-color); 
+    font-size: 22px;
+    font-weight: 600;
+}
+
+nav .right a {
+    margin: 0 10px;
+    transition: filter 0.1s;
+}
+
+/* BOTÃO CTA (Email) */
+nav .right a:last-child { 
+    color: var(--text-color); 
+    background-color: #313131; 
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+nav .right a:last-child:hover {
+    filter: brightness(0.9);
+}
+
+nav .right a span {
+    margin-left: 5px;
+}
+
+/* SECTION 1: HERO */
+.hero-section {
+    /* Main container is still flex, but now only has one child (text) */
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    margin: 50px 0 100px 0;
+    gap: 40px;
+}
+
+.hero-section .text {
+    flex: 1; /* Takes full width available now that the image is gone */
+}
+
+.hero-section .text h2 {
+    font-size: 45px;
+}
+
+.hero-section .links {
+    margin-top: 25px;
+}
+
+.hero-section .links a {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border: 2px solid var(--link-color);
+    border-radius: 5px;
+    transition: 0.1s;
+}
+
+.hero-section .links a:hover {
+    color: var(--background-color); 
+    background-color: var(--text-color); 
+    border: 2px solid var(--text-color); 
+}
+
+/* SECTION 2: SKILLS */
+.skills-section {
+    padding: 0 50px;
+    margin-bottom: 100px;
+}
+
+.skills-section h2 {
+    text-align: center;
+    font-size: 35px;
+}
+
+.skills-section .text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.skills-section .cells {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.skills-section .cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    padding: 10px 20px;
+    margin: 10px;
+    gap: 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+}
+
+.skills-section .cell img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+.skills-section .cell span {
+    font-size: 18px;
+}
+
+/* SECTION 4: CONTACT */
+.contact-section {
+    padding: 0 50px;
+    margin-bottom: 100px;
+}
+
+.contact-section h2 {
+    font-size: 35px;
+}
+
+.contact-section .group {
+    display: flex;
+    gap: 50px;
+}
+
+.contact-section .group .text {
+    flex: 3;
+    margin-top: 20px;
+}
+
+.contact-section .group form {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-section .group form label {
+    margin-bottom: 5px;
+}
+
+.contact-section .group form input,
+.contact-section .group form textarea {
+    font-family: 'Poppins', sans-serif;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid var(--link-color);
+    background-color: transparent; 
+    color: var(--text-color); 
+    outline: none;
+    resize: none;
+}
+
+.contact-section .group form button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: white; 
+    background-color: var(--link-color);
+    border: none;
+    height: 50px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.contact-section .group form button:hover {
+    filter: brightness(0.9);
+}
+
+
+/* MEDIA QUERIES (RESPONSIVIDADE) */
+
+/* 850px para tamanho de fonte da Seção Hero */
+@media (max-width: 850px) {
+    /* SECTION 1: HERO */
+    .hero-section .text h2 {
+        font-size: 35px;
+    }
+}
+
+/* 740px para mudar para layout de coluna */
+@media (max-width: 740px) {
+    /* SECTION 4: CONTACT */
+    .contact-section .group {
+        flex-direction: column;
+    }
+}
+
+/* 600px para telas menores (mobile) */
+@media (max-width: 600px) {
+    /* NAV BAR */
+    nav {
+        padding: 0 20px;
+    }
+
+    nav .right a span {
+        display: none;
+    }
+
+    nav .right a {
+        font-size: 22px;
+    }
+
+    /* Reset do botão CTA para mobile */
+    nav .right a:last-child { 
+        color: var(--text-color);
+        background-color: transparent;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    nav .right a:last-child:hover {
+        filter: none;
+    }
+
+    /* Ajuste de PADDING das Seções */
+    .hero-section,
+    .skills-section,
+    .contact-section {
+        padding: 0 20px;
+    }
+
+    /* SECTION 1: HERO */
+    .hero-section .text h2 {
+        font-size: 30px;
+    }
+
+    /* SECTION 2: SKILLS */
+    .skills-section .cell span {
+        font-size: 16px;
+    }
+
+    /* SECTION 4: CONTACT */
+    .contact-section .group .text {
+        margin-top: 10px;
+    }
+}
